@@ -33,7 +33,28 @@ It combines a plain PHP/JavaScript interface, MySQL persistence, TOTP-backed acc
 <table>
 <tr>
 <td width="38%">
-<a href="https://github.com/robione-nr/utility-server">
+<a href="projects/legal-policies.md">
+<img src="assets/legal-policies/policy-diff.webp" alt="Policy reader showing a deleted sentence and its replacement inline">
+</a>
+</td>
+<td>
+
+### Legal Policy Management System
+
+![Private](https://img.shields.io/badge/Private-&nbsp;-lightgrey)
+![MVP](https://img.shields.io/badge/MVP-&nbsp;-blue)
+
+I maintain shared clauses in one place. Each website gets its own Terms of Service and Privacy Policy, and I decide when to publish each update.
+
+A Python compiler turns Markdown and YAML into static pages. Open a policy with a red dot to see what changed, then use the arrows to jump between edits.
+
+[Case study](projects/legal-policies.md)
+
+</td>
+</tr>
+<tr>
+<td width="38%">
+<a href="projects/utility-server.md">
 <img src="assets/utility-server/admin-console.webp" alt="Utility Server admin console showing domain, TOTP, and rate-limit management">
 </a>
 </td>
@@ -41,14 +62,14 @@ It combines a plain PHP/JavaScript interface, MySQL persistence, TOTP-backed acc
 
 ### Utility Server
 
-![Public](https://img.shields.io/badge/Public-&nbsp;-brightgreen)
-![Stable](https://img.shields.io/badge/Stable-&nbsp;-brightgreen)
+![Private](https://img.shields.io/badge/Private-&nbsp;-lightgrey)
+![Stable](https://img.shields.io/badge/Stable-&nbsp;-green)
 
-Public repo. A small FastAPI utility service I built for common cross-domain backend tasks: TOTP authentication, domain and policy management, token issuance, and database-backed rate limiting.
+I kept needing the same login and rate-limit controls across several websites. Utility Server handles one-time codes, tokens and rate limits through a shared FastAPI service.
 
-The project includes a lightweight PHP admin console for managing domains, TOTP policies, and rate-limit rules, with connectivity checks intended for web and mobile clients.
+A PHP console lets me manage each domain’s settings and check connectivity.
 
-**Links:** [GitHub repo](https://github.com/robione-nr/utility-server)
+[Case study](projects/utility-server.md)
 
 </td>
 </tr>
@@ -59,4 +80,5 @@ The project includes a lightweight PHP admin console for managing domains, TOTP 
 | Project | Visibility | Status | Summary | Links |
 | --- | --- | --- | --- | --- |
 | Biometrics Dashboard | ![Private](https://img.shields.io/badge/Private-&nbsp;-lightgrey) | ![MVP](https://img.shields.io/badge/MVP-&nbsp;-blue) | Authenticated lab-PDF parser and biomarker trend dashboard. | [Case study](projects/biometrics-dashboard.md) |
-| Utility Server | ![Public](https://img.shields.io/badge/Public-&nbsp;-brightgreen) | ![Stable](https://img.shields.io/badge/Stable-&nbsp;-brightgreen) | FastAPI service and admin UI for TOTP, tokens, domains, and rate limiting. | [Repo](https://github.com/robione-nr/utility-server) |
+| Legal Policy Management System | ![Private](https://img.shields.io/badge/Private-&nbsp;-lightgrey) | ![MVP](https://img.shields.io/badge/MVP-&nbsp;-blue) | Shared clauses, independent releases and inline policy comparisons. | [Case study](projects/legal-policies.md) |
+| Utility Server | ![Private](https://img.shields.io/badge/Private-&nbsp;-lightgrey) | ![Stable](https://img.shields.io/badge/Stable-&nbsp;-green) | FastAPI service and admin UI for TOTP, tokens, domains, and rate limiting. | [Case study](projects/utility-server.md) |

@@ -1,56 +1,26 @@
 # Utility Server
 
-A small, lightweight FastAPI server that was created to manage tasks I found in common across domains, and the schema I used for implementation.
+![Private](https://img.shields.io/badge/Private-&nbsp;-lightgrey)
+![Stable](https://img.shields.io/badge/Stable-&nbsp;-green)
 
-It's installed as a systemd service for TOTP authentication, domain/policy management, token issuance, and rate limiting.
+I built Utility Server because I kept writing the same code for different sites. One site might need a one-time code for an admin login. Another might need to limit how often someone can submit a form. I wanted to manage those rules per domain from one console.
 
-## Web UI
+## Admin console
 
-![Console showing domain, TOTP, and rate-limit management](assets/utility-server/admin-console.webp)
+![Utility Server admin console showing registered domains, one-time password policies and rate-limit controls](../assets/utility-server/admin-console.webp)
 
-The console provides:
+## Example workflow
 
-- TOTP login for admin access.
-- Domain registration/status management.
-- TOTP policy creation, editing, deletion, and QR provisioning for single-subject domains.
-- Rate-limit policy management.
-- Connectivity checks through `/util/heartbeat`.
-- Policy dumps through `/admin/policy/dump` and `/admin/rate-limit/dump` for display on the web page.
+To set up an admin login, I register the domain, create a time-based one-time password (TOTP) policy for that purpose and choose how many attempts to allow. For a single administrator, I can display a QR code, scan it with an authenticator app and confirm the setup with the first code.
 
-The deployed file layout differs from this repo structure. The related server and admin UI files are grouped here for convenience.
+I can change that domain’s rules later without changing the settings on my other sites.
 
-## Backend Files
+## Architecture
 
-- `util_server.py`: FastAPI app for utility endpoints.
-- `rate_limit.py`: database-backed rate-limit helper used by the API.
-- `cleanup.py`: cron-friendly cleanup for old rate-limit, token, and TOTP rows.
-- `utility-server-watchdog.sh`: cron-friendly service watchdog for the FastAPI process.
-- `utility_schema.sql`: current schema dump plus required `rate_limit_action` bootstrap rows.
-- `utility_user.sql`: local database user/grant SQL split out from the main schema and ignored by git.
-- `config.json`: local runtime configuration with MySQL and JWT secrets, ignored by git.
+The PHP console talks to a Python service built with FastAPI. MySQL stores domain settings, authentication policies, token records and rate-limit events.
 
-## Endpoints
+- Websites can verify one-time codes and issue, validate or revoke tokens.
+- A site can check an action against its rate limit, then report whether the action succeeded.
+- Web and mobile clients can check connectivity, request a unique ID or read the server’s clock.
 
-- `GET /heartbeat`: returns an empty success response so mobile apps and other clients can tell whether they are connected.
-- `GET /uuid`: returns a new UUIDv4.
-- `GET /time`: returns the server time as Unix seconds and UTC ISO text.
-- `POST /domain`: registers, reads, updates, or deletes a managed domain.
-- `POST /policy`: creates, reads, updates, or deletes TOTP policies for a domain and purpose.
-- `POST /totp/provision-single`: creates or reuses a single-subject TOTP secret and returns the authenticator URI.
-- `POST /totp/confirm-single`: confirms a pending single-subject TOTP secret with an authenticator code.
-- `POST /totp/verify-single`: verifies an active single-subject TOTP code and records attempts/rate limits.
-- `POST /token`: issues, validates, or revokes utility tokens.
-- `POST /rate-limit/check`: checks and records a rate-limit event for a registered action.
-- `POST /rate-limit/event/success`: marks a previously recorded rate-limit event as successful.
-- `POST /rate-limit/policy`: creates, reads, updates, or deletes rate-limit policies.
-- `GET /admin/policy/dump`: returns TOTP policy rows for display on the admin web page.
-- `POST /admin/policy/refresh`: placeholder refresh endpoint for the admin web page.
-- `GET /admin/rate-limit/dump`: returns rate-limit actions and policies for display on the admin web page.
-
-## Cleanup
-
-`cleanup.py` removes old operational rows and is intended for cron. The script currently documents this daily example:
-
-```cron
-17 3 * * * cd /path/to/utility-server && .venv/bin/python cleanup.py >> /var/log/utility-cleanup.log 2>&1
-```
+A cleanup script removes expired tokens and old login and rate-limit records. The console shows whether the service and database are available.
