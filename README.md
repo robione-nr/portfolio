@@ -52,27 +52,6 @@ A Python compiler turns Markdown and YAML into static pages. Open a policy with 
 
 </td>
 </tr>
-<tr>
-<td width="38%">
-<a href="projects/utility-server.md">
-<img src="assets/utility-server/admin-console.webp" alt="Utility Server admin console showing domain, TOTP, and rate-limit management">
-</a>
-</td>
-<td>
-
-### Utility Server
-
-![Private](https://img.shields.io/badge/Private-&nbsp;-lightgrey)
-![Stable](https://img.shields.io/badge/Stable-&nbsp;-green)
-
-I kept needing the same login and rate-limit controls across several websites. Utility Server handles one-time codes, tokens and rate limits through a shared FastAPI service.
-
-A PHP console lets me manage each domain’s settings and check connectivity.
-
-[Case study](projects/utility-server.md)
-
-</td>
-</tr>
 </table>
 
 ## Project Index
