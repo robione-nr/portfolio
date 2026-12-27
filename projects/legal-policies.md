@@ -1,33 +1,43 @@
 # Legal Policy Management System
 
 ![Private](https://img.shields.io/badge/Private-&nbsp;-lightgrey)
-![MVP](https://img.shields.io/badge/MVP-&nbsp;-blue)
+![MVP](https://img.shields.io/badge/Stable-&nbsp;-green)
 
-I built this to maintain common clauses once and publish each website’s policies independently. Apex Digital and DexaNearMe share a data retention clause. Only DexaNearMe needs to explain how location searches work.
+I have a lot of ideas I wanted to develop into web assets and each would need a copy of **Terms of Use** and **Privacy Policy** at a minimum. Typically the majority of these clauses are the same or similar between most websites. Instead of managing multiple copies the intention of this project is to manage one.
 
-I also wanted to see exactly what changed whenever a site updated its terms.
+## Screenshot
 
 ![A red dot marks the section. The old sentence is struck through in red and its replacement appears in green.](../assets/legal-policies/policy-diff.webp)
 
-*Simulated update to the Apex Digital Terms of Service.*
+*Simulated unread change in Terms of Service.*
 
-## Reading an update
+## User Experience
 
-A red dot marks unread sections. On your first visit, that’s the whole document. On later updates, use the arrow keys, buttons or a swipe to jump between edits. A **−** marks deletions and a **+** marks additions.
+- A red dot indicates an unread or modified document.
+- Once the start and end of a section is visible to the user the unread attribute is removed. Once that is true for the document the parent link will no longer have a dot.
+- Changes published to the terms or policy will present the dot on the main link and any diffs, which are stylized for `+` and `-`. Upon return the diffs will not be presented to the user.
+- The user can peruse the version changes is they so wish through the UI.
 
-Each dot clears once you’ve seen both ends of its section. After you finish, reload for a clean copy. **Version history** lets you compare releases again.
-
-## Updating a shared clause
-
-Here’s how I find every policy that uses the retention clause, then build a draft for just one site.
+## Quick Examples
 
 ```sh
 policyctl impact --clause core.privacy.retention
-policyctl build --site dexanearme --kind privacy
 ```
+Indicates which sites would be impacted by changes to the **Data Retention** clause of the **Privacy Policy**.
 
-The first command lists both sites. The second builds a preview for DexaNearMe. Nothing goes live until I review and publish it.
+```sh
+policyctl build --site <website-name> --kind {privacy, ...}
+```
+Build a complete policy for an asset from a JSON template for review, approval and publish.
 
 ## Architecture
 
-Git tracks the Markdown clauses. A YAML list selects shared and site-specific sections for each document. A Python compiler saves versioned snapshots and generates static HTML. Each site serves its own copy, even if the compiler is offline. JavaScript adds inline comparisons and saves reading progress in the browser.
+- Git tracks the Markdown clauses.
+- A YAML list selects shared and site-specific sections for each document.
+- A Python compiler saves versioned snapshots and generates static HTML.
+
+
+- Each site serves its own copy, even if the compiler is offline.
+- JavaScript adds inline comparisons and saves reading progress in browser `localStorage`.
+- MySQL is in place for and terms or policies that need recorded acknowledgement.
+- A variety of JSON data and metadata files maintain the clause, title, copy, etc. 
